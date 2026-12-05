@@ -456,7 +456,7 @@ export function AnalyticsOverviewWallPage() {
   }
 
   return (
-    <main className="analytics-wall wall-overview-page emerald-wall" aria-label="翡翠夜幕智慧农业数据大屏">
+    <main className="analytics-wall wall-overview-page emerald-wall" aria-label="智慧农业 GIS 数据大屏">
       <header className="emerald-header">
         <div className="emerald-brand">
           <img src="/logo-mark.png" alt="" />
@@ -524,9 +524,9 @@ export function AnalyticsOverviewWallPage() {
             <div className="emerald-radar-chart">
               <ResponsiveContainer width="100%" height="100%" minWidth={1} minHeight={1} initialDimension={{ width: 280, height: 160 }}>
                 <RadarChart data={radarData} outerRadius="64%">
-                  <PolarGrid stroke="rgba(116, 197, 148, .22)" />
-                  <PolarAngleAxis dataKey="name" tick={{ fill: '#8db39c', fontSize: 7 }} />
-                  <Radar dataKey="score" stroke="#60d28d" fill="#2ea966" fillOpacity={0.26} isAnimationActive={false} />
+                  <PolarGrid stroke="var(--emerald-line-soft)" />
+                  <PolarAngleAxis dataKey="name" tick={{ fill: 'var(--emerald-muted)', fontSize: 7 }} />
+                  <Radar dataKey="score" stroke="var(--emerald-accent)" fill="var(--emerald-chart-blue)" fillOpacity={0.26} isAnimationActive={false} />
                 </RadarChart>
               </ResponsiveContainer>
             </div>
@@ -539,7 +539,7 @@ export function AnalyticsOverviewWallPage() {
                   <CartesianGrid vertical={false} strokeDasharray="3 3" />
                   <XAxis dataKey="label" hide />
                   <YAxis hide domain={['auto', 'auto']} />
-                  <Line type="monotone" dataKey="airTemp" stroke="#7fe0aa" strokeWidth={1.7} dot={false} isAnimationActive={false} />
+                  <Line type="monotone" dataKey="airTemp" stroke="var(--emerald-accent)" strokeWidth={1.7} dot={false} isAnimationActive={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -693,7 +693,7 @@ export function AnalyticsOverviewWallPage() {
                   <XAxis dataKey="label" hide />
                   <YAxis hide domain={['auto', 'auto']} />
                   <Tooltip contentStyle={{ borderRadius: 8 }} />
-                  <Line type="monotone" dataKey="growth" name="长势指数" stroke="#d5b95f" strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="growth" name="长势指数" stroke="var(--emerald-gold)" strokeWidth={2} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>

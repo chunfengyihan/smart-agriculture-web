@@ -42,3 +42,16 @@ The reference overview and the implemented trend page were normalized to the sam
 - P3: for a fixed 4K LED wall, a dedicated 2560 × 1440 preset could increase secondary labels and axis text another 1–2px while retaining the current density.
 
 final result: passed
+
+# Design QA — Indigo GIS overview
+
+- Source visual truth: `C:\Users\zhaoxihan\.codex\generated_images\01a1c3e4-fde6-71d1-8142-8c641f3bec22\exec-740cd2c1-7be8-49e2-80dc-969502ce3495.png` (1672 × 941).
+- Browser-rendered implementation: `http://127.0.0.1:4180/analytics/wall`. Default crop 冰糖枣, greenhouse 冰糖枣 1 号棚.
+- Full comparison: `http://127.0.0.1:4180/qa-compare-fixed.html`, captured in the chat browser tool. The preview frames the production build at 1920 × 1080 CSS pixels and scales both images to equal displayed width. The standalone app was also checked at 1280 × 720, DPR 1, with no horizontal or vertical overflow.
+- Focused check: inspected the full-size production capture for KPI contrast, legibility over satellite tiles, chart strokes, plot buttons, map markers and footer. The lower-corner crop card and map markers are actual app controls. The generated map outlines and relocated popup were illustrative. Actual labels, coordinates, branding, imagery and existing display typography come from the application.
+- Typography and spacing: preserved the operational display font stack, Chinese labels and bilingual section headers. Six separated KPI tiles remain aligned across the top. Header, sides, map and footer retain their responsive tracks.
+- Color and imagery: indigo page and panels, blue control and chart accents, gold forecast and teal success indicators. Real satellite tiles, crop photo and brand mark remain in use. The blue overlay preserves the map's local contrast.
+- Interactions: opened and closed soil sensor details, changed crop to 蓝莓, selected 冰糖枣 2 号棚 and verified the trend URL retained crop and greenhouse. Browser reported no warning or error after these checks.
+- Build: repository verification passed, including 72 Django tests, 5 DTU tests, lint and production build. Vite reported a bundle-size warning.
+- Findings: no actionable P0/P1/P2 issues in the approved scope. The first comparison wrapper did not constrain the iframe width and was corrected before the final comparison. Desktop visual QA covers the two listed sizes.
+- Final result: passed
